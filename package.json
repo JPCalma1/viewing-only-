@@ -1,0 +1,54 @@
+{
+  "name": "luxon-xeokit-viewer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "description": "Minimal Luxon xeokit browser client: load .xkt from Spaces via ?xkt= HTTPS URL",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/sync_public_landing_seo.mjs && vite build",
+    "start": "node src/serve_viewer_server.js",
+    "sync:seo": "node scripts/sync_public_landing_seo.mjs",
+    "preview": "vite preview",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
+    "test:e2e:ui": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test --ui",
+    "test:e2e:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
+    "test:live-walk": "LIVE_WALK=1 PLAYWRIGHT_BROWSERS_PATH=0 playwright test -c playwright.live.config.ts",
+    "build:manual": "node scripts/build_employee_manual_pdf.mjs",
+    "check:budget": "node ../../scripts/check_file_budget.mjs",
+    "check:cors": "node ../../scripts/check_spaces_cors.mjs",
+    "check:buttons": "node scripts/check_button_hygiene.mjs",
+    "check:buttons:report": "node scripts/check_button_hygiene.mjs --report",
+    "check:nav": "node scripts/check_nav_hygiene.mjs",
+    "check:nav:report": "node scripts/check_nav_hygiene.mjs --report",
+    "check:motion": "node scripts/check_motion_hygiene.mjs",
+    "check:motion:report": "node scripts/check_motion_hygiene.mjs --report"
+  },
+  "dependencies": {
+    "@azure/msal-browser": "^5.10.1",
+    "@microsoft/fetch-event-source": "^2.0.1",
+    "@shoelace-style/shoelace": "^2.20.1",
+    "@xeokit/xeokit-sdk": "2.6.108",
+    "lit-html": "^3.3.3",
+    "nanostores": "^0.11.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.52.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "jsdom": "^24.1.3",
+    "marked": "^18.0.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^2.1.9"
+  },
+  "overrides": {
+    "texture-compressor": {
+      "image-size": "2.0.4"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# AEP AI by MDCC
+
+> AEP AI by MDCC: methodology intelligence for architectural projects. Building a continuous engineering thread from project intent to production. Invited beta.
+
+## Official websites
+
+- [MDCC corporate website](https://www.mdcc.com.ph/): company, projects, and contact.
+- [AEP AI platform](https://www.mdcc.online/): methodology intelligence, invited beta, and project access.
+- [Public questions and answers](https://www.mdcc.online/#aep-questions)
+
+## How are AEP AI and MDCC connected?
+
+AEP AI is developed by Multi-Development and Construction Corporation (MDCC), established in 1975. mdcc.com.ph is the corporate website for company information, projects, and contact. mdcc.online is the AEP AI platform website.
+
+## What is methodology intelligence?
+
+Methodology intelligence develops the specifications behind quality: component behavior, engineering requirements, interfaces, production methods, and acceptance evidence. AEP AI’s ambition is a continuous engineering thread from intent to production and verified as-built outcomes.
+
+## What is Form · Formless · Fix?
+
+Form means the physical object; Formless means an area or surface path; Fix means a fitting. Together they organize component relationships across architecture, engineering, and actual supply integration.
+
+## What can teams use today?
+
+AEP AI is in invited beta for MDCC teams and project partners. Supported processing, component review, and handoff capabilities depend on the files, project setup, and evidence. The complete concept-to-as-built lifecycle remains a development ambition. Humans review and approve decisions.
+
+## Who can use the platform originally built for WFH employees?
+
+Design firms, fabricators, and developers can request invited beta access. Vendors can submit catalogs for review. Workspaces require an authorized Microsoft account and assigned project access; SharePoint files require permission to the source library.
+
+## Where is MDCC based?
+
+MDCC is based at Clipp Center, 39th Street corner 11th Avenue, Fort Bonifacio, Taguig, 1634 Metro Manila, Philippines.
+
+This file describes public information only. It does not grant project access or establish production readiness.

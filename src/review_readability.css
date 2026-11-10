@@ -1,0 +1,165 @@
+/* Existing Versions and evidence surfaces only; Files/BOQ tables keep their layout. */
+#versions_panel {
+  font-size: max(1rem, 16px);
+  line-height: 1.5;
+  padding: 16px;
+  gap: 12px;
+  color: #e8ecf2;
+}
+#versions_panel [data-versions-header] { flex-wrap: wrap; gap: 10px; }
+#versions_panel [data-versions-header] h4 { font-size: 1.15em; margin: 0; flex: 1; }
+#versions_panel:not(.spine-rehosted) [data-versions-header] {
+  position: sticky; top: -16px; z-index: 2;
+  background: #1b1e25; padding: 12px 0;
+}
+/* The sticky title must not cover the engineering case on a short phone panel. */
+#versions_panel [data-intent-review],
+#versions_panel [data-library-case],
+#versions_panel [data-library-case] summary {
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 719px) {
+  #versions_panel:not(.spine-rehosted) [data-versions-header] { position: static; }
+  #withdraw_panel .ea-table th { position: static; }
+}
+#versions_panel .versions-refresh-btn,
+#versions_panel [data-panel-close],
+#versions_panel .versions-load-btn,
+#versions_panel .panel-quick-actions button {
+  min-height: 44px; min-width: 44px; font-size: max(1rem, 16px);
+  padding: 10px 14px; border-radius: 8px; line-height: 1.35;
+}
+#versions_panel .versions-field { font-size: 0.875em; gap: 6px; color: #bac5d4; }
+#versions_panel .versions-field input[type="search"] {
+  min-height: 44px; width: 100%; box-sizing: border-box;
+  font: inherit; padding: 10px 12px; border-radius: 8px;
+  color: #e8eaed; background: #1a1d23; border: 1px solid #444;
+}
+#versions_panel .versions-field select {
+  min-height: 44px; width: 100%; box-sizing: border-box;
+  font-size: max(1rem, 16px); padding: 10px 12px; border-radius: 8px;
+  -webkit-appearance: none; appearance: none; padding-right: 32px;
+  background-image: linear-gradient(45deg, transparent 50%, #bac5d4 50%), linear-gradient(135deg, #bac5d4 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px; background-repeat: no-repeat;
+}
+/* The floating hint is redundant while the reviewer operates Versions or Decision Space. */
+body:has(#versions_panel.visible:not(.spine-rehosted)) #ops_after_open_banner,
+body:has(#decision_space_panel.visible:not(.spine-rehosted)) #ops_after_open_banner,
+body:has(#withdraw_panel.visible:not(.spine-rehosted)) #ops_after_open_banner { display: none !important; }
+/* The lower-left scene stack (loop cards, unread line, Diagnostics pill) and the floating after-Open
+   hint sit on the stage column — over the Versions pane and its Bid picker (1280×720 and 1440).
+   Versions itself is the Pull / Process door, so the loop cards, the pill and the hint step aside while
+   it is open, in the stage column too. */
+body:has(#versions_panel.visible) #ops_after_open_banner:not(.spine-pane *),
+body:has(#versions_panel.visible) #luxon-loop-hud,
+body:has(#versions_panel.visible) #luxon-scene-diagnostics { display: none !important; }
+/* The unread line is a problem Versions does not carry (the mesh read, with its Platform Command fix):
+   on the laptop layout it moves past the stage column onto the canvas instead of hiding. */
+@media (min-width: 1280px) {
+  body:has(#versions_panel.visible.spine-rehosted) #luxon-scene-unread {
+    left: calc(var(--luxon-canvas-left, 580px) + 12px);
+    max-width: min(420px, calc(100vw - var(--luxon-canvas-left, 580px) - var(--luxon-shell-rail-w, 380px) - 56px));
+  }
+}
+/* Versions is a full-height drawer at z-index 101. A chip left at z-index 3
+   sits under that drawer, so a visible Back control does not receive the click.
+   Keep it above the drawer and on the left, clear of the panel's own controls. */
+body:has(#versions_panel.visible) .luxon-pill[data-back-chip] {
+  z-index: 120;
+  left: 18px;
+  right: auto;
+}
+/* Versions in the stage column (both shells): at 1280×720 left:18px sat on the left pane's recent
+   bids (panes) or the column's own bottom (spine). Back waits on the canvas, after the column — laptop
+   geometry only: below 1280 there is no canvas past the column (a phone is 390 wide), so it stays at 18px. */
+@media (min-width: 1280px) {
+  body:has(#versions_panel.visible.spine-rehosted) .luxon-pill[data-back-chip] {
+    left: calc(var(--luxon-canvas-left, 580px) + 12px);
+  }
+}
+#versions_panel .versions-status {
+  font-size: 1em; line-height: 1.5; padding: 12px;
+  border-radius: 8px; overflow-wrap: anywhere;
+}
+#versions_panel .versions-list-wrap { background: transparent; border: 0; }
+#versions_panel .versions-list-wrap h5 { font-size: 1em; margin: 4px 0 12px; color: #cbd5e3; }
+#versions_panel [data-versions-table] { display: block; font-size: inherit; width: 100%; }
+#versions_panel [data-versions-table] thead {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+#versions_panel [data-versions-table] tbody { display: grid; gap: 12px; }
+#versions_panel [data-versions-table] tbody tr {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px; padding: 14px; background: #20252e;
+  border: 1px solid #414957; border-radius: 12px; scroll-margin-top: 76px;
+}
+#versions_panel [data-versions-table] tbody tr[hidden] { display: none; }
+#versions_panel [data-versions-table] td {
+  padding: 0; border: 0; min-width: 0;
+  font-size: inherit; line-height: 1.5; overflow-wrap: anywhere;
+}
+#versions_panel [data-version-column="version"] { grid-column: 1 / -1; font-weight: 600; }
+#versions_panel [data-version-column="actions"] { grid-column: 1 / -1; }
+#versions_panel [data-version-column="saved"]::before,
+#versions_panel [data-version-column="size"]::before {
+  content: attr(data-label); display: block; color: #bac5d4;
+  font-size: 0.875em; font-weight: 500; margin-bottom: 3px;
+}
+#versions_panel [data-versions-table] .versions-row-current { border-color: #89afdb; }
+#versions_panel [data-versions-table] .versions-row-newest { border-color: #647b96; }
+#versions_panel .versions-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; gap: 8px; }
+#versions_panel .versions-actions .versions-load-btn { flex: 1 1 145px; width: auto; }
+#versions_panel [data-review-note] { margin: 10px 0 0; color: #cbd5e3; font-size: 0.9375em; }
+
+/* Shared disclosure, including lazy-mounted Decision Space and engineering cases. */
+[data-library-case], [data-why-result] {
+  font-size: max(1rem, 16px); line-height: 1.55; color: #e8ecf2;
+  min-width: 0; overflow-wrap: anywhere;
+}
+[data-library-case] {
+  border: 1px solid #414957; border-radius: 12px; background: #20252e;
+  padding: 0 14px 14px; margin: 12px 0;
+}
+[data-why-result] {
+  border: 1px solid #414957; border-radius: 10px;
+  background: #1b2028; padding: 0 12px 12px; margin: 12px 0;
+}
+[data-library-case]:not([open]), [data-why-result]:not([open]) { padding-bottom: 0; }
+[data-library-case] summary, [data-why-result] summary {
+  min-height: 44px; box-sizing: border-box; padding: 12px 0;
+  font-size: inherit; font-weight: 600; cursor: pointer;
+}
+[data-why-result] section { margin-top: 12px; padding-top: 12px; border-top: 1px solid #414957; }
+[data-why-result] h5 { margin: 0 0 12px; font-size: 1em; color: #e8ecf2; }
+[data-why-result] dl {
+  display: grid; grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.6fr);
+  gap: 8px 14px; margin: 0 0 12px;
+}
+[data-why-result] dt { font-size: 0.875em; color: #bac5d4; }
+[data-why-result] dd { margin: 0; min-width: 0; font-size: 1em; }
+[data-why-result] article + article { border-top: 1px solid #414957; padding-top: 14px; margin-top: 14px; }
+[data-why-result] p, [data-library-case] > p { font-size: 0.9375em; margin: 10px 0; }
+[data-why-result] button, [data-library-case] button {
+  min-height: 44px; max-width: 100%; padding: 10px 14px;
+  font-size: inherit; line-height: 1.4; text-align: left; white-space: normal;
+  border: 1px solid #6d8aae; border-radius: 8px; color: #d0e5ff;
+  background: #26384d; cursor: pointer;
+}
+[data-why-result] button:disabled, [data-library-case] button:disabled { cursor: default; opacity: 0.65; }
+[data-why-result] details > dl { margin-top: 8px; }
+[data-library-case] [data-method-generation] { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+#versions_panel :is(button, select):focus-visible,
+[data-library-case] :is(button, summary):focus-visible,
+[data-why-result] :is(button, summary):focus-visible {
+  outline: 2px solid #a9ceff; outline-offset: 3px;
+}
+@media (max-width: 719px) {
+  #versions_panel { padding: 12px; }
+  #versions_panel:not(.spine-rehosted) [data-versions-header] { top: -12px; }
+  #versions_panel .versions-actions .versions-load-btn { flex-basis: 100%; }
+  [data-why-result] dl { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  [data-why-result] dd { margin-bottom: 10px; }
+  [data-why-result] button { width: 100%; margin-inline: 0; box-sizing: border-box; }
+}

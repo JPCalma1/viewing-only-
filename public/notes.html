@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-PH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MDCC Field Notes — Philippine hospitality construction</title>
+    <meta
+      name="description"
+      content="MDCC Field Notes. Method notes for hospitality, developer, architect, and F&amp;B decision-makers in the Philippines. Same issue for every reader."
+    />
+    <link rel="canonical" href="https://www.mdcc.online/notes" />
+    <style>
+      :root {
+        --ink: #f4f6f9;
+        --muted: #c5ced8;
+        --bg: #071526;
+        --card: #0c1f35;
+        --gold: #d4b45a;
+        --line: #1c3a58;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.55;
+      }
+      header, main, footer { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+      header { padding-top: 2rem; }
+      .logo { height: 48px; width: auto; background: #000; }
+      .kicker { color: var(--gold); letter-spacing: 0.06em; font-size: 0.78rem; text-transform: uppercase; font-family: "Segoe UI", sans-serif; }
+      h1 { font-size: 1.85rem; font-weight: 650; margin: 0.35rem 0 0.6rem; }
+      h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+      h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+      p, label { color: var(--muted); }
+      a { color: var(--gold); }
+      form {
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 1rem 1rem 1.15rem;
+        display: grid;
+        gap: 0.55rem;
+      }
+      input, select, button {
+        font: inherit;
+        padding: 0.45rem 0.55rem;
+        border: 1px solid var(--line);
+        background: #071526;
+        color: var(--ink);
+        width: 100%;
+      }
+      .hp { position: absolute; left: -9999px; }
+      button {
+        background: var(--gold);
+        color: #071526;
+        font-family: "Segoe UI", sans-serif;
+        font-weight: 650;
+        cursor: pointer;
+        border: 0;
+      }
+      #fn-status, #fn-msg { font-size: 0.92rem; }
+      #fn-status[data-kind="warn"], #fn-msg[data-kind="err"] { color: #e8b4b4; }
+      #fn-status[data-kind="ok"], #fn-msg[data-kind="ok"] { color: #b8d4b0; }
+      .post {
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 0 0 1rem;
+        margin: 0 0 1.25rem;
+      }
+      .post img { width: 100%; height: 180px; object-fit: cover; display: block; }
+      .post h3, .post p, .post pre { padding: 0 1rem; }
+      .post pre {
+        white-space: pre-wrap;
+        font-family: Georgia, serif;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .cta { color: var(--gold) !important; }
+      footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="kicker">MDCC Field Notes</p>
+      <img class="logo" src="/brand/mdcc-logo-regal-blue.png" alt="MDCC" />
+      <h1>Philippine hospitality construction. One useful note at a time.</h1>
+      <p>
+        For development directors, architects, owners, and F&amp;B operators.
+        Sharp, specific, no hotel-marketing copy. Same issue for every reader —
+        tags are so we know who is on the list, not so we send a different product.
+      </p>
+      <p id="fn-status" aria-live="polite"></p>
+    </header>
+    <main>
+      <h2>Get on the list</h2>
+      <form id="fn-form" novalidate>
+        <label>Name <input name="name" autocomplete="name" required /></label>
+        <label>Work email <input name="work_email" type="email" autocomplete="email" required /></label>
+        <label>Company <input name="company" autocomplete="organization" required /></label>
+        <label>Role <input name="role" placeholder="Development director / architect / owner" required /></label>
+        <label>City <input name="city" placeholder="Taguig, Cebu, …" required /></label>
+        <label>
+          Interest
+          <select name="interest" required>
+            <option value="">Pick one</option>
+            <option value="hotel">Hotel</option>
+            <option value="resort">Resort</option>
+            <option value="fnb">F&amp;B</option>
+            <option value="marine">Marine</option>
+            <option value="specifier">Specifier</option>
+            <option value="designer">Design party</option>
+            <option value="developer">Developer</option>
+          </select>
+        </label>
+        <label class="hp">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        <button type="submit">Join Field Notes</button>
+        <p id="fn-msg" aria-live="polite"></p>
+      </form>
+      <p>
+        Lead magnet:
+        <a href="/field-notes/magnet.html">PH luxury interiors pre-opening checklist (2026)</a>
+        — print to PDF. Public method only.
+      </p>
+
+      <h2>Field notes</h2>
+      <div id="fn-posts"></div>
+      <div id="fn-calendar"></div>
+    </main>
+    <footer>
+      <p>www.mdcc.online · Clipp Center, BGC · unsubscribe from any issue.</p>
+      <p><a href="/">Operator portal</a> · <a href="/field-notes/magnet.html">Checklist</a></p>
+    </footer>
+    <script type="module">
+      import { loadFieldNotesLanding } from "/field-notes/landing.js";
+      loadFieldNotesLanding(document);
+    </script>
+  </body>
+</html>

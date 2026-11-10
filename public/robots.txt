@@ -1,0 +1,12 @@
+# MDCC website — https://www.mdcc.online
+# Corporate website: https://www.mdcc.com.ph
+User-agent: *
+Allow: /
+Allow: /notes
+Allow: /field-notes/
+Allow: /brand/
+Disallow: /api/
+Disallow: /v1/
+Disallow: /manuals/
+
+Sitemap: https://www.mdcc.online/sitemap.xml

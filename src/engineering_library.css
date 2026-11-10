@@ -1,0 +1,29 @@
+.engineering-library { margin:12px 0; padding:14px; border:1px solid var(--lux-border,#465161); border-radius:10px; font-size:var(--lux-fs-md, 1rem); line-height:1.5; overflow-wrap:anywhere; min-width:0; }
+.engineering-library * { box-sizing:border-box; }
+.engineering-library h3,.engineering-library h4 { margin:10px 0; font-size:var(--lux-fs-lg, 1.125rem); }
+.engineering-library button,.engineering-library select,.engineering-library input,.engineering-library a { min-height:44px; font:inherit; max-width:100%; }
+.engineering-library button { white-space:normal; padding:8px 12px; margin:4px; cursor:pointer; }
+.engineering-library input,.engineering-library select { display:block; width:100%; margin:6px 0 12px; }
+.engineering-library label { display:block; }
+.engineering-library section { min-width:0; margin-top:12px; }
+.engineering-library .elib-toolbar { display:flex; flex-wrap:wrap; gap:6px; }
+.engineering-library .elib-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:8px; }
+.engineering-library .elib-results button { text-align:left; border:1px solid var(--lux-border,#465161); border-radius:6px; }
+/* UX PUSH 3 — structured product readings (engineering_product_reading.js). */
+.engineering-library .elib-reading { min-width:0; margin-top:12px; }
+.engineering-library .elib-reading h5 { margin:8px 0 4px; font-size:var(--lux-fs-md, 1rem); color:var(--lux-text-2,#b9c1cc); }
+.engineering-library .elib-rows { display:grid; gap:1px; min-width:0; }
+.engineering-library .elib-row { display:grid; grid-template-columns:minmax(8.5rem,32%) 1fr; gap:10px; padding:5px 0; border-bottom:1px solid var(--lux-border-subtle,#2c2f36); min-width:0; }
+.engineering-library .elib-row-key { color:var(--lux-text-muted,#9aa0a6); overflow-wrap:anywhere; }
+.engineering-library .elib-row-val { color:var(--lux-text,#e8eaed); overflow-wrap:anywhere; }
+.engineering-library .elib-properties { width:100%; border-collapse:collapse; }
+.engineering-library .elib-properties th, .engineering-library .elib-properties td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--lux-border-subtle,#2c2f36); vertical-align:top; overflow-wrap:anywhere; }
+.engineering-library .elib-properties thead th { color:var(--lux-text-muted,#9aa0a6); font-weight:600; }
+.engineering-library .elib-properties tbody th { font-weight:400; color:var(--lux-text-muted,#9aa0a6); }
+.engineering-library .elib-list { margin:4px 0; padding-left:1.2rem; }
+.engineering-library .elib-list li { margin:2px 0; overflow-wrap:anywhere; }
+.engineering-library .elib-envelope, .engineering-library .elib-raw { margin-top:8px; }
+.engineering-library .elib-raw-body { white-space:pre-wrap; overflow-wrap:anywhere; padding:8px 10px; margin:6px 0 0; background:var(--lux-input-bg,#14171c); border:1px solid var(--lux-border-subtle,#2c2f36); border-radius:6px; font-size:var(--lux-fs-xs, 0.8rem); }
+.engineering-library dd { margin-left:12px; }
+.engineering-library summary { cursor:pointer; min-height:44px; padding:8px 0; }
+.engineering-library button:focus-visible,.engineering-library input:focus-visible,.engineering-library select:focus-visible,.engineering-library summary:focus-visible { outline:2px solid #83b9ff; outline-offset:2px; }

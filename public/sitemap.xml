@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://www.mdcc.online/notes</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.mdcc.online/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.mdcc.online/brand/bic-building-integration-contracting.png</image:loc>
+      <image:title>BIC Building Integration Contracting — MDCC</image:title>
+      <image:caption>Pre-engineered modular assemblies for Philippine fit-out</image:caption>
+      <image:geo_location>Taguig, Metro Manila, Philippines</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdcc.online/brand/track-record/okada-manila.jpg</image:loc>
+      <image:title>Okada Manila — MDCC interior fit-out sample</image:title>
+      <image:geo_location>Pasay, Metro Manila, Philippines</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdcc.online/brand/track-record/marriott-hotel.jpg</image:loc>
+      <image:title>Marriott Grand Ballroom — MDCC interior fit-out sample</image:title>
+      <image:geo_location>Metro Manila, Philippines</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdcc.online/brand/track-record/salon-de-ning.jpg</image:loc>
+      <image:title>Salon de Ning — MDCC interior fit-out sample</image:title>
+      <image:geo_location>Makati, Metro Manila, Philippines</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdcc.online/brand/track-record/shangri-la-boracay.jpg</image:loc>
+      <image:title>Shangri-La Boracay — MDCC interior fit-out sample</image:title>
+      <image:geo_location>Boracay, Aklan, Philippines</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdcc.online/brand/track-record/novotel-manila.jpg</image:loc>
+      <image:title>Novotel Manila — MDCC interior fit-out sample</image:title>
+      <image:geo_location>Quezon City, Metro Manila, Philippines</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdcc.online/brand/track-record/winford-hotel.jpg</image:loc>
+      <image:title>Winford Casino Manila — MDCC interior fit-out sample</image:title>
+      <image:geo_location>Manila, Metro Manila, Philippines</image:geo_location>
+    </image:image>
+  </url>
+</urlset>
